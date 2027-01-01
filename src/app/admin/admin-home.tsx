@@ -114,6 +114,7 @@ export default function AdminHome({ isAdmin, venues, email }: { isAdmin: boolean
         {isAdmin && <Link className="btn btn-ghost btn-sm" href="/admin/directory" style={{ textDecoration: 'none', color: 'var(--text)' }}>Directory</Link>}
         <WorkThemeToggle />
         {isAdmin && <Link className="btn btn-ghost btn-sm" href="/admin/reports" style={{ textDecoration: 'none', color: 'var(--text)' }}>Reports</Link>}
+        {isAdmin && <Link className="btn btn-ghost btn-sm" href="/admin/social" style={{ textDecoration: 'none', color: 'var(--text)' }}>Instagram</Link>}
       </header>
 
       <h1 className="display" style={{ fontSize: 30 }}>{isAdmin ? 'Venues and events' : 'Your venues'}</h1>

@@ -1,6 +1,16 @@
 {
   "crons": [
-    { "path": "/api/cron/weekly-report", "schedule": "0 5 * * 1" },
-    { "path": "/api/cron/media-cleanup", "schedule": "30 0 * * *" }
+    {
+      "path": "/api/cron/weekly-report",
+      "schedule": "0 5 * * 1"
+    },
+    {
+      "path": "/api/cron/media-cleanup",
+      "schedule": "30 0 * * *"
+    },
+    {
+      "path": "/api/cron/social",
+      "schedule": "0 15 * * *"
+    }
   ]
 }
