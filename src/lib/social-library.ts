@@ -1,0 +1,25 @@
+// The daily feature posts: pictures in public/social/daily, posted one a day in turn when nothing else is scheduled.
+// Made to match the Serendine Instagram canvas. To add one: put NN.jpg (1080 × 1350 JPEG) in public/social/daily and add its caption here.
+export const DAILY_POSTS: { image: string; caption: string }[] = [
+  { image: '/social/daily/01.jpg', caption: "That table looks fun. Scan the Serendine code on yours and say hello, no walking over required. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/02.jpg', caption: "Need the waiter? One tap on your phone and it lands on the staff screen with your table number. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/03.jpg', caption: "The smoothest opener in Dubai: send a drink to another table, they accept, the bar does the rest. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/04.jpg', caption: "Another round without catching anyone's eye. Order from the table at Serendine venues. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/05.jpg', caption: "No more lost paper cards. Your Serendine pass holds every stamp and reward at every Serendine venue. #DubaiCoffee #DubaiCafe #Dubai" },
+  { image: '/social/daily/06.jpg', caption: "Visit rewards count automatically every time you check in. Keep coming back, get treated. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/07.jpg', caption: "Birthday, leaving drinks, Friday catch-up: plan it in one link instead of twelve group chats. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/08.jpg', caption: "The more the merrier, and the better the deal. Group offers at Serendine venues. #DubaiBrunch #DubaiNightsOut #Dubai" },
+  { image: '/social/daily/09.jpg', caption: "Marina, DIFC, JLT and more: each neighbourhood has its own room. Find out what's happening near you. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/10.jpg', caption: "Serendine is opt-in, every time. You choose when to be seen and who you talk to. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/11.jpg', caption: "Share the moment without it living forever. View-once photos in Serendine chats. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/12.jpg', caption: "If anything feels off, one quiet tap brings the manager over. Safety built in at every Serendine venue. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/13.jpg', caption: "No download, no sign-up maze. Scan the code on the table and you're in. #Dubai #DubaiRestaurants #DubaiNightlife" },
+  { image: '/social/daily/14.jpg', caption: "Running an event in Dubai? Serendine gets your guests talking and gives you the list afterwards. DM us. #DubaiEvents #DubaiNetworking #Dubai" },
+  { image: '/social/daily/15.jpg', caption: "Restaurant owners: most guests pay and leave without a trace. With Serendine you keep your own guest list. First month free. #DubaiRestaurants #DubaiHospitality #DubaiBusiness" },
+  { image: '/social/daily/16.jpg', caption: "Give your regulars a reason to come back. Serendine loyalty for Dubai restaurants and cafés. First month free. #DubaiRestaurants #DubaiHospitality #DubaiBusiness" },
+  { image: '/social/daily/17.jpg', caption: "Know your busiest hours and who keeps coming back. Serendine reports for venues. #DubaiRestaurants #DubaiHospitality #DubaiBusiness" },
+  { image: '/social/daily/18.jpg', caption: "Serendine wears your brand: your logo and colours on every screen and sticker. #DubaiRestaurants #DubaiHospitality #DubaiBusiness" },
+  { image: '/social/daily/19.jpg', caption: "Every table request tracked until someone answers it. Faster service, happier guests. #DubaiRestaurants #DubaiHospitality #DubaiBusiness" },
+  { image: '/social/daily/20.jpg', caption: "Want Serendine at your restaurant, bar or café? First month free and we set it all up. WhatsApp +971 55 336 4111 or DM us. #DubaiRestaurants #DubaiHospitality #DubaiBusiness" },
+  { image: '/social/daily/21.jpg', caption: "Meet people, order, collect rewards and plan your next night out, all from the code on your table. #Dubai #DubaiRestaurants #DubaiNightlife" },
+];

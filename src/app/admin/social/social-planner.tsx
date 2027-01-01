@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import { DAILY_POSTS } from '@/lib/social-library';
+
+type Daily = { daily_enabled: boolean; library_next: number; token_refreshed_at: string | null; last_error: string | null };
 
 type Post = {
   id: string;
@@ -83,6 +86,7 @@ export default function SocialPlanner({ connected }: { connected: boolean }) {
   const [time, setTime] = useState('19:00');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [daily, setDaily] = useState<Daily | null>(null);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase
@@ -91,7 +95,15 @@ export default function SocialPlanner({ connected }: { connected: boolean }) {
       .order('scheduled_at', { ascending: true });
     if (error) setNote(error.message.includes('social_posts') ? 'Run database update 0037 first.' : error.message);
     setPosts((data as Post[] | null) ?? []);
+    const { data: d } = await supabase.rpc('social_daily_settings');
+    setDaily(((d as Daily[] | null) ?? [])[0] ?? null);
   }, [supabase]);
+
+  async function setDailyOption(on: boolean | null, next: number | null) {
+    const { error } = await supabase.rpc('set_social_daily', { p_on: on, p_next: next });
+    if (error) setNote(error.message);
+    await load();
+  }
 
   useEffect(() => {
     load();
@@ -188,6 +200,30 @@ export default function SocialPlanner({ connected }: { connected: boolean }) {
           ? 'Connected. Posts go out automatically at their time, at the daily run at 7pm Dubai time. Post now sends one straight away.'
           : 'Instagram is not connected yet, so nothing will post. You can still schedule posts now; they go out once it is connected.'}
       </div>
+
+      {daily ? (
+        <section className="card row" style={{ gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }} aria-label="Daily feature posts">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={DAILY_POSTS[daily.library_next % DAILY_POSTS.length].image} alt="" width={96} height={120} style={{ objectFit: 'cover', borderRadius: 8, flex: 'none' }} />
+          <div className="col grow" style={{ gap: 6, minWidth: 220 }}>
+            <strong>Daily feature posts: {daily.daily_enabled ? 'on' : 'off'}</strong>
+            <span className="small">
+              On any day with nothing else posted or scheduled, the 7pm run posts the next of {DAILY_POSTS.length} feature posts, then starts again from the first.
+              Next up: number {(daily.library_next % DAILY_POSTS.length) + 1}.
+            </span>
+            <span className="small">
+              {daily.token_refreshed_at ? `Instagram connection last renewed ${when(daily.token_refreshed_at)}; it renews itself every week.` : 'The Instagram connection renews itself every week once it is connected.'}
+            </span>
+            {daily.last_error && <span className="error small">{daily.last_error}</span>}
+            <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <button className="btn btn-ghost btn-sm" onClick={() => setDailyOption(!daily.daily_enabled, null)}>{daily.daily_enabled ? 'Turn off' : 'Turn on'}</button>
+              <button className="btn btn-ghost btn-sm" onClick={() => setDailyOption(null, (daily.library_next + 1) % DAILY_POSTS.length)}>Skip this one</button>
+            </div>
+          </div>
+        </section>
+      ) : (
+        posts !== null && <p className="small">Run database update 0038 to switch on the daily feature posts.</p>
+      )}
 
       <div className="admin-two">
         <section className="col" style={{ gap: 12 }} aria-label="Scheduled posts">
